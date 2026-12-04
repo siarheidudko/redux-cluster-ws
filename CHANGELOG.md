@@ -1,3 +1,8 @@
+# 2.0.142 / 2026-12-04
+
+### :tada: Enhancements
+- Updated dependencies: @sergdudko/objectstream, globals, redux-cluster
+
 # 2.0.141 / 2026-11-27
 
 ### :tada: Enhancements
