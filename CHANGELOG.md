@@ -1,3 +1,8 @@
+# 2.0.144 / 2026-12-18
+
+### :tada: Enhancements
+- Updated dependencies: @sergdudko/objectstream, @typescript-eslint/eslint-plugin, @typescript-eslint/parser, redux-cluster
+
 # 2.0.143 / 2026-12-11
 
 ### :tada: Enhancements
