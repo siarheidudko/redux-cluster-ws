@@ -196,6 +196,43 @@ runTest("Package should have proper exports", () => {
   );
 });
 
+runTest("generateUID should stay secure without randomUUID", () => {
+  const nodeCrypto = require("crypto");
+  const { generateUID } = require("../dist/cjs/index.js");
+  const { randomUUID } = nodeCrypto;
+  const { random } = Math;
+  const globalCrypto = Object.getOwnPropertyDescriptor(globalThis, "crypto");
+  let insecure = 0;
+  try {
+    // What a browser page without HTTPS offers
+    nodeCrypto.randomUUID = undefined;
+    Object.defineProperty(globalThis, "crypto", {
+      configurable: true,
+      value: { getRandomValues: (a) => nodeCrypto.webcrypto.getRandomValues(a) },
+    });
+    Math.random = () => {
+      insecure++;
+      return random();
+    };
+    const uid = generateUID();
+    return (
+      insecure === 0 &&
+      /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(
+        uid
+      ) &&
+      uid !== generateUID()
+    );
+  } finally {
+    nodeCrypto.randomUUID = randomUUID;
+    Math.random = random;
+    if (globalCrypto) {
+      Object.defineProperty(globalThis, "crypto", globalCrypto);
+    } else {
+      delete globalThis.crypto;
+    }
+  }
+});
+
 // Test 8: TypeScript declarations exist
 const fs = require("fs");
 const path = require("path");

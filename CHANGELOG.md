@@ -1,3 +1,12 @@
+# 2.0.146 / 2026-12-26
+
+### :bug: Bug Fixes
+- `generateUID` no longer falls back to `Math.random`: on pages without HTTPS it uses `crypto.getRandomValues`
+
+### :tada: Enhancements
+- Updated dependencies: ws (denial of service, GHSA-37g9-w4hg-h9qr) and the development tools
+- Added CodeQL analysis
+
 # 2.0.145 / 2026-12-25
 
 ### :tada: Enhancements

@@ -526,7 +526,7 @@
         entry.textContent = `[${timestamp}] ${message}`;
         elements.log.appendChild(entry);
         elements.log.scrollTop = elements.log.scrollHeight;
-        console.log(message);
+        console.log(String(message).replace(/[\r\n]+/g, " "));
       }
 
       function updateConnectionStatus(connected) {
