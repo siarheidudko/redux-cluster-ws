@@ -21,7 +21,7 @@ function log(message) {
   const timestamp = new Date().toLocaleTimeString();
   eventLog.textContent += `[${timestamp}] ${message}\n`;
   eventLog.scrollTop = eventLog.scrollHeight;
-  console.log(message);
+  console.log(String(message).replace(/[\r\n]+/g, " "));
 }
 
 function updateConnectionStatus(connected) {

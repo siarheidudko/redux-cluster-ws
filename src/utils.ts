@@ -30,8 +30,7 @@ export function replacer(
 }
 
 /**
- * Generate a unique identifier using crypto.randomUUID
- * Supports Node.js 14.17+ and modern browsers (Chrome 92+, Firefox 95+, Safari 15.4+)
+ * Generate a unique identifier (UUID v4) from a cryptographically secure source
  */
 export function generateUID(): string {
   // Use crypto.randomUUID if available (Node.js 14.17+ and modern browsers)
@@ -44,12 +43,25 @@ export function generateUID(): string {
     return crypto.randomUUID();
   }
 
-  // Final fallback for very old environments
-  return (
-    Math.random().toString(36).substring(2, 15) +
-    Math.random().toString(36).substring(2, 15) +
-    Date.now().toString(36)
-  );
+  // Browsers expose randomUUID only in secure contexts (HTTPS, localhost),
+  // while getRandomValues is available on any page
+  if (typeof crypto !== "undefined" && crypto.getRandomValues) {
+    const bytes = crypto.getRandomValues(new Uint8Array(16));
+    bytes[6] = (bytes[6] & 0x0f) | 0x40;
+    bytes[8] = (bytes[8] & 0x3f) | 0x80;
+    const hex = Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0"));
+    return [
+      hex.slice(0, 4),
+      hex.slice(4, 6),
+      hex.slice(6, 8),
+      hex.slice(8, 10),
+      hex.slice(10),
+    ]
+      .map((part) => part.join(""))
+      .join("-");
+  }
+
+  throw new Error("No cryptographically secure random source available");
 }
 /**
  * Deep clone an object
